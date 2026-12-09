@@ -324,11 +324,13 @@ def fit(parts, scale=0.88, cx=180.0, cy=418.0):
 
 
 def two_panel(left, right, cap_l="Start", cap_r="Finish", badge_l=None,
-              badge_r=None, note_l="", note_r="", h=H):
+              badge_r=None, note_l="", note_r="", h=H, crop=None):
+    """crop=(x, y, w, h) tightens the view box (used for the compact popup art)."""
     tw = W * 2 + 16
+    vb = "%d %d %d %d" % (crop if crop else (0, 0, tw, h))
     return "".join([
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="100%%" '
-        'class="fig" role="img">' % (tw, h),
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="%s" width="100%%" '
+        'class="fig" role="img">' % vb,
         '<rect width="%d" height="%d" rx="12" fill="#F8FAFC"/>' % (tw, h),
         '<line x1="%.1f" y1="30" x2="%.1f" y2="%d" stroke="#E2E8F0" stroke-width="2" '
         'stroke-dasharray="2 9"/>' % (W + 8, W + 8, h - 14),
