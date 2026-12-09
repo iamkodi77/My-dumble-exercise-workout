@@ -1,4 +1,8 @@
-# rendered intermediate images
-tools/out/
+# python
 __pycache__/
 *.pyc
+# node tooling for the popup tests
+node_modules/
+# rendered debug output
+tools/out/
+.gitignore.bak
