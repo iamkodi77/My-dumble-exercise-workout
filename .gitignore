@@ -1,0 +1,4 @@
+# rendered intermediate images
+tools/out/
+__pycache__/
+*.pyc
